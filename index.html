@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>City Builder 3D</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://esm.sh/three@0.160.0",
+                "three/addons/": "https://esm.sh/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+</head>
+<body>
+
+    <!-- Start Screen -->
+    <div id="start-screen">
+        <div class="panel">
+            <h1>Build Your City</h1>
+            <div class="input-group">
+                <label>City Name</label>
+                <input type="text" id="city-name-input" placeholder="e.g. Neo Tokyo">
+            </div>
+            
+            <div class="template-select">
+                <label>Select Terrain</label>
+                <div class="template-options">
+                    <button class="template-btn selected" data-type="grass">Green Valley</button>
+                    <button class="template-btn" data-type="desert">Sand Dunes</button>
+                    <button class="template-btn" data-type="snow">Frozen Tundra</button>
+                </div>
+            </div>
+
+            <button id="start-btn" class="primary-btn">Start Building</button>
+        </div>
+    </div>
+
+    <!-- HUD -->
+    <div id="game-ui" style="display: none;">
+        <div class="top-bar">
+            <span id="display-city-name">My City</span>
+            <div class="stats">
+                <span id="money">Funds: $5</span>
+                <span id="population">Pop: 0</span>
+            </div>
+        </div>
+
+        <div class="tools-panel">
+            <!-- Categories -->
+            <div class="category-tabs">
+                <button class="cat-btn active" data-cat="roads"><img src="img_road.png"></button>
+                <button class="cat-btn" data-cat="buildings"><img src="img_building.png"></button>
+                <button class="cat-btn" data-cat="landmarks"><img src="img_statue.png"></button>
+                <button class="cat-btn action-red" id="delete-mode-btn">🗑️</button>
+            </div>
+            
+            <!-- Items scroll -->
+            <div class="item-scroll" id="item-list">
+                <!-- Items injected by JS -->
+            </div>
+        </div>
+
+        <button id="create-statue-btn" class="floating-action">
+            <img src="img_hammer.png"> Create Statue
+        </button>
+
+        <button id="design-train-btn" class="floating-action" style="top: 140px;">
+            <img src="img_train_icon.png"> Design Train
+        </button>
+        <input type="file" id="train-texture-input" accept="image/*" style="display: none;">
+    </div>
+
+    <!-- Statue Editor Modal -->
+    <div id="statue-editor" style="display: none;">
+        <div class="editor-overlay">
+            <h2>Design Statue</h2>
+            <div id="statue-preview"></div>
+            <div class="editor-controls">
+                <div class="color-palette">
+                    <div class="color-swatch" style="background:#888" data-color="0x888888"></div> <!-- Stone -->
+                    <div class="color-swatch" style="background:#cd7f32" data-color="0xcd7f32"></div> <!-- Bronze -->
+                    <div class="color-swatch" style="background:#43b3ae" data-color="0x43b3ae"></div> <!-- Liberty Green -->
+                    <div class="color-swatch" style="background:#d4af37" data-color="0xd4af37"></div> <!-- Gold -->
+                    <div class="color-swatch" style="background:#a52a2a" data-color="0xa52a2a"></div> <!-- Red Brick -->
+                </div>
+                <div class="editor-actions">
+                    <button id="statue-clear">Clear</button>
+                    <button id="statue-save">Save & Build</button>
+                    <button id="statue-cancel">Cancel</button>
+                </div>
+                <p class="instruction">Tap grid to place blocks. Rotate view to see around.</p>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="src/main.js"></script>
+</body>
+</html>

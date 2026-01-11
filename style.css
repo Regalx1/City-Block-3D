@@ -1,0 +1,323 @@
+:root {
+    --primary: #3498db;
+    --dark: #2c3e50;
+    --light: #ecf0f1;
+    --accent: #e67e22;
+    --glass: rgba(255, 255, 255, 0.9);
+}
+
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #1a1a1a;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* Start Screen */
+#start-screen {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.panel {
+    background: var(--glass);
+    padding: 2rem;
+    border-radius: 1rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+}
+
+.input-group {
+    margin: 1.5rem 0;
+    text-align: left;
+}
+
+input {
+    width: 100%;
+    padding: 0.8rem;
+    margin-top: 0.5rem;
+    border: 2px solid #ddd;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+
+.template-options {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.template-btn {
+    flex: 1;
+    padding: 0.8rem;
+    border: 2px solid #ddd;
+    background: white;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.template-btn.selected {
+    border-color: var(--primary);
+    background: #e1f0fa;
+    color: var(--primary);
+}
+
+.primary-btn {
+    width: 100%;
+    padding: 1rem;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 0.5rem;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 1rem;
+    transition: transform 0.1s;
+}
+
+.primary-btn:active {
+    transform: scale(0.98);
+}
+
+/* Game UI */
+#game-ui {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; /* Let clicks pass through to 3D */
+}
+
+.top-bar {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    padding: 1rem;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.6), transparent);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    box-sizing: border-box;
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.tools-panel {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--glass);
+    padding: 10px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    pointer-events: auto;
+    width: 90%;
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.category-tabs {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 5px;
+}
+
+.cat-btn {
+    background: none;
+    border: none;
+    padding: 5px;
+    cursor: pointer;
+    opacity: 0.5;
+    transition: 0.2s;
+    border-radius: 8px;
+}
+
+.cat-btn img {
+    width: 32px;
+    height: 32px;
+    display: block;
+}
+
+.cat-btn.active {
+    opacity: 1;
+    background: rgba(0,0,0,0.1);
+}
+
+.cat-btn.action-red {
+    font-size: 24px;
+    background: #ffdddd;
+    color: red;
+    opacity: 1;
+}
+
+.cat-btn.action-red.active {
+    background: red;
+    color: white;
+}
+
+.item-scroll {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 5px;
+    scrollbar-width: none;
+}
+
+.item-scroll::-webkit-scrollbar { display: none; }
+
+.build-item {
+    min-width: 60px;
+    height: 60px;
+    background: #eee;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 0.7rem;
+    text-align: center;
+}
+
+.build-item.selected {
+    border-color: var(--primary);
+    background: #dceefb;
+}
+
+.build-item span {
+    margin-top: 4px;
+    pointer-events: none;
+}
+
+.floating-action {
+    position: absolute;
+    top: 80px;
+    right: 20px;
+    background: white;
+    border: none;
+    border-radius: 30px;
+    padding: 10px 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: bold;
+    pointer-events: auto;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.floating-action img {
+    width: 20px;
+    height: 20px;
+}
+
+/* Statue Editor */
+#statue-editor {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.8);
+    z-index: 200;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.editor-overlay {
+    width: 90%;
+    height: 90%;
+    background: white;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+}
+
+.editor-overlay h2 {
+    margin: 0;
+    padding: 15px;
+    background: #f5f5f5;
+    text-align: center;
+}
+
+#statue-preview {
+    flex: 1;
+    background: #e0e0e0;
+    position: relative;
+}
+
+.editor-controls {
+    padding: 15px;
+    background: white;
+    border-top: 1px solid #ddd;
+}
+
+.color-palette {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.color-swatch {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 3px solid white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.color-swatch.selected {
+    transform: scale(1.2);
+    border-color: #333;
+}
+
+.editor-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.editor-actions button {
+    padding: 10px 20px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#statue-save { background: var(--primary); color: white; }
+#statue-cancel { background: #eee; color: #333; }
+#statue-clear { background: #e74c3c; color: white; }
+
+.instruction {
+    text-align: center;
+    font-size: 0.8rem;
+    color: #666;
+    margin: 10px 0 0 0;
+}
+
+.stats {
+    display: flex;
+    gap: 20px;
+}
